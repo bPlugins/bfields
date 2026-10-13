@@ -349,6 +349,20 @@ describe('media in a row', () => {
 		expect(Object.keys(m.emitted[0] as object)).toEqual(EMPTY_KEYS);
 	});
 
+	test('url_input: a media card is the URL row, and typing keeps the 8-key array', () => {
+		const m = mount(Media, { ...media, props: { ...media.props, urlInput: true } }, stored, { card: true });
+
+		expect(m.container.querySelector('.bfields-poster')).toBeNull();
+		const input = m.container.querySelector('.bfields-field-row .bfields-input') as HTMLInputElement;
+		expect(input.value).toBe('https://x.test/a.png');
+
+		type(input, 'https://x.test/b.jpg');
+		const written = m.emitted[0] as Record<string, string>;
+
+		expect(Object.keys(written)).toEqual([...EMPTY_KEYS, 'legacy']);
+		expect(written).toMatchObject({ url: 'https://x.test/b.jpg', thumbnail: 'https://x.test/b.jpg', id: '', width: '', title: '' });
+	});
+
 	test('upload keeps a URL string: typing and Remove', () => {
 		const m = mount(Media, upload, 'https://x.test/p.jpg', { row: {} });
 

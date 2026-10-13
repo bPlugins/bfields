@@ -194,6 +194,38 @@ describe('colour panel', () => {
 		expect(emitted).toEqual(['transparent', '#ffffff', '']);
 	});
 
+	test('Default only shows for a real colour default; Clear always shows', () => {
+		const labels = (extra: Partial<Field>) => {
+			const { container } = mount(Color, colour(extra), '#123456');
+			click(container.querySelector('.bfields-colorpick'));
+			const found = Array.from(container.querySelectorAll('.bfields-colorpanel__action')).map((b) => b.textContent);
+			document.body.innerHTML = '';
+			return found;
+		};
+
+		expect(labels({ default: '#ffffff' })).toEqual(['Transparent', 'Default', 'Clear']);
+		expect(labels({ default: '' })).toEqual(['Transparent', 'Clear']);
+		expect(labels({ default: undefined })).toEqual(['Transparent', 'Clear']);
+		expect(labels({ default: 'transparent' })).toEqual(['Transparent', 'Clear']);
+	});
+
+	test('empty, transparent and the default each look different on the swatch', () => {
+		const swatch = (extra: Partial<Field>, stored: string) => {
+			const { container } = mount(Color, colour(extra), stored);
+			const el = container.querySelector('.bfields-colorpick__swatch') as HTMLElement;
+			const seen = { className: el.className, background: el.style.background };
+			document.body.innerHTML = '';
+			return seen;
+		};
+
+		expect(swatch({ default: '' }, '').className).toContain('bfields-colorpick__swatch--none');
+		expect(swatch({ default: '' }, 'transparent').className).toContain('bfields-colorpick__swatch--empty');
+		expect(swatch({ default: 'transparent' }, '').className).toContain('bfields-colorpick__swatch--empty');
+		const painted = swatch({ default: '#ffffff' }, '');
+		expect(painted.className).toBe('bfields-colorpick__swatch');
+		expect(painted.background).not.toBe('');
+	});
+
 	test('typed values are stored normalised, unreadable ones snap back', () => {
 		expect(normaliseTyped('#FFF')).toBe('#ffffff');
 		expect(normaliseTyped('rgba(0,0,0,.4)')).toBe('rgba(0, 0, 0, 0.4)');

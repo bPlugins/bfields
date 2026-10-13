@@ -2062,7 +2062,7 @@
                 "show_search": true,
                 "brand": {
                     "primary": "#1b5cf0",
-                    "save": "#3b52f6",
+                    "save": "#1b5cf0",
                     "logo": "http://dev.local/wp-content/plugins/3d-viewer-premium/admin/images/logo.svg"
                 }
             },

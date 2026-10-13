@@ -22,20 +22,23 @@ other host's brand.
 | --- | --- | --- |
 | `--bfields-primary` | `#1b5cf0` | tabs, Enable, Publish, chips, focus ring, active state |
 | `--bfields-primary-hover` | `#1450d8` | primary button hover |
-| `--bfields-save` | `#3b52f6` | Save Changes / Save Change only (and the Settings segmented pill) |
-| `--bfields-strip` | `#f5f8ff` | tab strip, selected mode card, pressed switch |
+| `--bfields-save` / `--bfields-save-hover` | `#1b5cf0` / `#1450d8` | Save Changes / Save Change only (and the Settings segmented pill); one blue with primary since 11 Oct 2026 |
+| `--bfields-strip` | `#f5f8ff` | tab strip, pressed switch |
 | `--bfields-bg` / `--bfields-card` | `#f8f9fa` / `#ffffff` | page / panels and cards |
 | `--bfields-border` | `#e5e7eb` | every 1px border |
+| `--bfields-input-bg` | `#f9fafb` | text inputs, selects, number and source fields (Figma's field fill) |
 | `--bfields-field` | `#f3f4f6` | segmented strip, muted fills |
 | `--bfields-title` / `--bfields-heading` | `#111827` / `#0f172a` | page title / section title |
 | `--bfields-row-title` | `#24242b` | row and card titles, control text, body default |
-| `--bfields-row-desc` | `#6b7280` | descriptions, hints, secondary text |
-| `--bfields-muted` / `--bfields-placeholder` | `#919195` / `#9ca3af` | icons at rest / placeholders only (not text, see 8) |
-| `--bfields-on` / `--bfields-off` / `--bfields-off-soft` | `#10b981` / `#ef4444` / `#fda4af` | toggle on, destructive, toggle off track |
-| `--bfields-check` | `#00bf7c` | checked tile/checkbox box (not `--bfields-on`) |
+| `--bfields-row-desc` | `#69707e` | descriptions, hints, secondary text |
+| `--bfields-muted` / `--bfields-placeholder` | `#717176` / `#6e7788` | icons at rest / placeholders |
+| `--bfields-on` / `--bfields-on-fg` | `#0ea473` / `#0b835c` | toggle on track / on label |
+| `--bfields-off` / `--bfields-off-fg` / `--bfields-off-soft` | `#ef4444` / `#ef4444` / `#fda4af` | destructive (danger toggle track, danger icon) / off label / toggle off track |
+| `--bfields-check` / `--bfields-tile-on-border` | `#00a36a` / `#d6e5f9` | checked tile/checkbox box (not `--bfields-on`) / checked tile border |
+| `--bfields-control-border` | `#7f97b5` | unchecked box and radio ring |
 | `--bfields-slider` | `#2563eb` | slider fill and thumb (not `--bfields-primary`) |
-| `--bfields-info-bg` | `#eff6ff` | soft buttons (`--soft`, `linkbtn`), info bar |
-| `--bfields-warn-*`, `--bfields-reset-*`, `--bfields-danger-*` | see tokens.css | badge/status pairs, Reset, Reset All |
+| `--bfields-info-bg` | `#eff6ff` | soft buttons (`--soft`, `linkbtn`), info bar, selected mode card |
+| `--bfields-warn-*`, `--bfields-reset-*`, `--bfields-danger-*` | `#fdf4e3`/`#996607`, `#e5fff1`/`#00843d`, `#fcdddd`/`#cc1111` | badge/status pairs, Reset, Reset All |
 | `--bfields-radius` | `10px` | panels, cards, subcards |
 | `--bfields-font` / `--bfields-font-mono` | Inter stack / `ui-monospace` stack | all text / code, selectors |
 
@@ -56,12 +59,13 @@ Inter, bundled as variable woff2 (weights 400–700, latin + latin-ext,
 | --- | --- | --- | --- |
 | Page title, Add New | 30 / 700 / 1.2, −0.02em | `--bfields-title` | `.bfields-title` |
 | Page title, Settings | 22 / 700, −0.01em | `#000` | `.bfields-settings-head__title` |
-| Section / subcard title | 18 / 700 | `--bfields-heading` | `.bfields-section-title` |
+| Section title | 18 / 700 | `--bfields-heading` | `.bfields-section-title` |
+| Subcard (tile grid) title / desc / note | 15 / 600; 13; 13 | `--bfields-heading`; `--bfields-row-desc`; `--bfields-row-title` | `.bfields-subcard__title`, `__desc`, `__note` |
 | Row title, card title | 14 / 600 / 1.3 | `--bfields-row-title` | `.bfields-row__title`, `.bfields-card__title` |
 | Row description | 14 / 400 / 20px, 3px under title | `--bfields-row-desc` | `.bfields-row__desc` |
 | Card description / hint | 14 / 1.45 / 14 under control | `--bfields-row-desc` | `.bfields-card__desc`, `.bfields-hint` |
 | Tab, button | 14 / 600 | — | `.bfields-tab`, `.bfields-btn` |
-| Input, select | 14 (search 15, post title 20) | `--bfields-row-title` | `.bfields-input`, `.bfields-select` |
+| Input, select | 14 (search 13, post title 20) | `--bfields-row-title` | `.bfields-input`, `.bfields-select` |
 | Toggle label, radio | toggle 14 / 500, radio 14 (editor 12, 13) | state colour | `.bfields-toggle__label`, `.bfields-radio` |
 | Segmented | 13 / 500, pressed 600 (editor 12) | `--bfields-row-desc` | `.bfields-segmented button` |
 | Status line, poster meta | 13 / 500, 13 | state / `--bfields-muted` | `.bfields-actions__status` |
@@ -76,18 +80,19 @@ Inter, bundled as variable woff2 (weights 400–700, latin + latin-ext,
 | Row padding | 15.9px top/bottom | 14.9px | `.bfields-row`, `.bfields-editor .bfields-row` |
 | Row pitch (title + one-line desc) | **74px** = 31.8 + 41.2 + 1 | **72px** | design README, inconsistency 10 |
 | Row rule | 1px `#f1f3f5`, none on last row | same | `.bfields-row` |
-| Icon tile | 40×40, 8px radius, `#f8fafc`, 18px icon, 18px gap | 38×38, 15px to text, 10px to control | `.bfields-row__icon` |
+| Icon tile | 40×40, 8px radius, `#f8fafc`, 18px icon, 18px gap; top-aligned with the title | 38×38, 15px to text, 10px to control | `.bfields-row__icon` |
 | Spaced row (radio group) | 39px / 17px, next row +38 top | 37 / 26, next +27 | `.bfields-row--spaced` |
 | Text input | 40px, 0 14px padding, 8px radius | 44px in a card | `.bfields-input`, `.bfields-card__control > input` |
 | Select | 44px, min-width 180px, chevron 14px from end | full width in a card | `.bfields-select` |
 | Button | 40px, 0 18px, gap 9, 8px radius (ghost 45, soft 44) | Publish 45 | `.bfields-btn` |
-| Small button | 34px (`linkbtn`, stepper, dim link), 6px radius | 28–30 | `.bfields-linkbtn`, `.bfields-icon-btn` |
+| Small button | 34px (stepper, dim link), 6px radius; `linkbtn` 31px, 12px text, 8px apart | 28–30 | `.bfields-linkbtn`, `.bfields-icon-btn` |
 | Segmented | 32px buttons in a 4px-padded strip (40 total) | 27 in 35; 36 in a card | `.bfields-segmented` |
 | Dimension | 72×36 input, 62×36 unit select, 10 gap | 70×30, content-width select | `.bfields-dim` |
 | Toggle track | **41×24**, 18px knob, 3px inset, 17px travel | 41×22, 2px inset, 19px travel | `.bfields-toggle__track` |
 | Radio | 18px ring 1.5px, 9px dot, 9px to label, 26px apart | 24px apart | `.bfields-radio` |
 | Slider | 350×5 track, 18px thumb, 34px readout | 20px thumb, 37×31 readout | `.bfields-slider` |
-| MIME tile | **178px** × 50, 5 columns, 14px gap, 20px box r5 | — | `.bfields-mime-grid` |
+| MIME tile | **180px** × 50, 5 columns, 12px gap, 20px box r5; `after` text as a 48px info callout 16px under the grid | — | `.bfields-mime-grid` |
+| Search | 44px, 24px icon 20px in, text 79px in | — | `.bfields-search` |
 | Panel / tab strip | 19px panel padding; strip 10px 16px, 24px gap, 44px tabs | tabs min 112px | `.bfields-panel`, `.bfields-tabs--fixed` |
 | Device switch | 26px pill (1px border, 1px padding, 2px gap) of three 22px round buttons, 8px after the title, pulled into its 18px line (`margin-block: -4px`) so the pitch holds; 22px × reset after it | same | `.bfields-devswitch` |
 
@@ -99,11 +104,13 @@ buttons; 50% radios.
 **Card insets.** Model-tab cards (`.bfields-card`): 21px 19px, 19px top in the
 editor, 18px between cards, control 20px (editor 18px) under the head, head icon
 20px with 14px (editor 10px) gap. Rows cards (`.bfields-card--rows`): **29px left,
-13px right** (29px right in the editor, with −20px margin). Subcard 32px. Danger
-card 21px 24px. The two insets differ in Figma on purpose (inconsistency 13).
+13px right** (29px right in the editor, with −20px margin). Subcard 32px; on a Settings tab
+it spans the panel (−32px inline) so its tiles start at the rows' content edge.
+Danger card 21px 24px, 16px gap, trash icon 18px in a 36×36 box, description 12px. The two insets differ in Figma on purpose (inconsistency 13).
 
 **Title column and wrapping (B7).** In a plain row the title column
-(`.bfields-row__main`) keeps `min-width: 180px`; the row is `flex-wrap: wrap;
+(`.bfields-row__main`) keeps `min-width: 180px`, and on a Settings page or in
+the editor `clamp(180px, 70% - 100px, 360px)` (Figma's text column); the row is `flex-wrap: wrap;
 justify-content: flex-end; row-gap: 10px`, so a control that does not fit beside
 a 180px title takes its own line, still right-aligned. A row that fits does not
 wrap and its pixels do not change (`claude.css`, "a control too wide for its
@@ -132,7 +139,8 @@ tiles (`showIcons`): every row in a section has one, or none does.
 | `cards` | Add New Model tab | bordered card: icon, title, subtitle stacked; control full width under; `desc` as hint under that | the few big choices of an editor tab |
 
 In `cards`, `subtitle` is the head copy and `desc` goes under the control; in
-`rows`, both sit under the title. A segmented control is the one control that sits
+`rows`, one line sits under the title, as in Figma: `desc`, or `subtitle` when
+there is no `desc`. A segmented control is the one control that sits
 beside the head (`.bfields-card--inline`).
 
 **Card-only controls** (declared in the schema, drawn only in `cards`):
@@ -146,7 +154,7 @@ block** (`media` → 62px thumb, name 14/600, meta 13, 44px buttons, `.bfields-p
 
 | State | Rule | Source |
 | --- | --- | --- |
-| Hover | Colour or border only, never size: tab border `#cbd5e1`; primary → `--bfields-primary-hover`; ghost/icon → `--bfields-bg` | `admin.css` |
+| Hover | Colour or border only, never size: tab border `#cbd5e1` (not the active tab); primary → `--bfields-primary-hover`; ghost/icon → `--bfields-bg` | `admin.css` |
 | Focus | `:focus-visible` only: 2px solid `--bfields-primary`, offset 1px (inputs −1px, inset controls −2px). A composite control rings its **container** (`:has(input:focus-visible)`), not the bare inner input. Never colour-only, never removed without a replacement. | `base.css`, `.bfields-selector-field` |
 | Disabled | Buttons `opacity: .6; cursor: not-allowed`; icon buttons stay visually at rest, only inert | `.bfields-btn:disabled`, `.bfields-icon-btn:disabled` |
 | `pro` locked | Row gets `.bfields-row--locked` (control at `opacity: .65`) and the Pro badge after the title; the component receives `locked` and must disable every input. Locked fields are **never saved** (`Schema.php:859/882`, `Storage/Option.php:184`); a component must not write while locked. | `FieldRenderer.tsx` |
@@ -160,8 +168,7 @@ block** (`media` → 62px thumb, name 14/600, meta 13, 44px buttons, `.bfields-p
 Inline SVG from `ui/core/icons.tsx`, no icon font or package: 24×24 viewBox,
 `stroke="currentColor"`, **stroke 2** (the `Check` mark 3), round caps and joins,
 `aria-hidden` and `focusable="false"`. Colour comes from the parent's `color`.
-Default size 20px. Sizes in use: 18 row tile and tab switch, 20 card head, 22
-danger card, 16 copy/check in a chip, 14 inside a search input, 12 check mark.
+Default size 20px. Sizes in use: 18 row tile, tab switch and danger card, 20 card head, 16 copy/check in a chip and the tile-grid note, 24 settings search, 14 inside a search input, 12 check mark.
 
 A host names an icon with `'icon' => '<name>'` on a section, field or
 `option_meta` entry. `resolveIcon()` accepts a bfields name, Font Awesome
@@ -221,9 +228,9 @@ below the floor be darkened in place, keeping their hues. Text tokens now clear
 | Token / pair | Was | Now |
 | --- | --- | --- |
 | Toggle "on" label, `--bfields-on-fg` on white / `--bfields-bg` | `#10b981` 2.54 | `#0b835c` 4.76 / 4.51 |
-| Toggle "off" label, `--bfields-off-fg` on white / `--bfields-bg` | `#ef4444` 3.76 | `#e41414` 4.76 / 4.52 |
+| Toggle "off" label, `--bfields-off-fg` on white / `--bfields-bg` | `#ef4444` 3.76 | `#e41414` 4.76 / 4.52; **back to `#ef4444` 3.76 / 3.57 (Raju, 11 Oct 2026)** |
 | Toggle "on" track, `--bfields-on` (white thumb, white card) | `#10b981` 2.54 | `#0ea473` 3.19 |
-| Toggle "off" track, `--bfields-off-soft` | `#fda4af` 1.89 | `#fb5f72` 3.01 |
+| Toggle "off" track, `--bfields-off-soft` | `#fda4af` 1.89 | `#fb5f72` 3.01; **back to `#fda4af` 1.89 (Raju, 11 Oct 2026)** |
 | `--bfields-row-desc` on `--bfields-field` (unpressed segmented) | `#6b7280` 4.39 | `#69707e` 4.52 |
 | Editor-row segmented label on `#f3f6fa` | `#64748b` 4.39 | `#627289` 4.52 |
 | Checked box, white tick on `--bfields-check` (and on `#f4f6f8`) | `#00bf7c` 2.40 | `#00a36a` 3.26 / 3.01 |
@@ -236,6 +243,9 @@ below the floor be darkened in place, keeping their hues. Text tokens now clear
 | Reset All, `--bfields-danger-fg` on `--bfields-danger-bg` | `#ef4444` 2.96 | `#cc1111` 4.52 |
 | Pressed device button text / ring on white | `#2573ff` 4.22 / `#6ea1ff` 2.56 | `#1b6cff` 4.53 / `#5892ff` 3.01 |
 
+On 11 Oct 2026 Raju ruled the ordinary off toggle return to Figma's softer red, so
+off no longer reads as an error; the two off rows above are below the floor again
+by decision (the "No"/"Disabled" word still carries the state, not colour alone).
 A new control uses these tokens and does not reintroduce the old values.
 
 ## 9. Scoping and wp-admin hardening

@@ -86,21 +86,22 @@
 
 .bfields-app .bfields-search svg {
 	position: absolute;
-	inset-inline-start: 18px;
+	inset-inline-start: 20px;
 	top: 50%;
 	transform: translateY(-50%);
 	color: var(--bfields-primary);
 }
 
+/* Figma: 24px icon 20px in, text 79px in, 13px. */
 .bfields-app .bfields-search input {
 	width: 100%;
 	height: 44px;
-	padding: 0 18px 0 52px;
+	padding: 0 18px 0 79px;
 	border: 1px solid var(--bfields-border);
 	border-radius: 8px;
 	background: #fff;
 	font-family: inherit;
-	font-size: 15px;
+	font-size: 13px;
 	color: var(--bfields-row-title);
 }
 
@@ -272,7 +273,7 @@
 	transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.bfields-app .bfields-tab:hover {
+.bfields-app .bfields-tab:not(.bfields-tab--active):hover {
 	border-color: #cbd5e1;
 }
 
@@ -456,6 +457,11 @@
 	border-bottom: 1px solid #f1f3f5;
 }
 
+/* Codestar hides a `'class' => 'hidden'` field through core's .hidden, which a row's own display outranks. */
+.bfields-app .hidden:is(.bfields-row, .bfields-card, .bfields-row--card) {
+	display: none !important;
+}
+
 /* Rows that sit in their own block in the design (e.g. Loading Type). */
 .bfields-app .bfields-row--spaced {
 	padding: 27px 0;
@@ -482,6 +488,8 @@
 	background: #f8fafc;
 	color: var(--bfields-row-title);
 	flex: none;
+	/* Level with the title's first line, however tall the description runs. */
+	align-self: flex-start;
 }
 
 .bfields-app .bfields-row__main {
@@ -608,6 +616,17 @@
 	gap: 26px;
 }
 
+/* Settings radio rows: radios at the row's end, like the toggles above and below. */
+.bfields-app .bfields-admin:not(.bfields-admin--metabox) .bfields-settings-body .bfields-row--spaced > .bfields-row__control {
+	flex: 0 1 auto;
+	margin-left: auto;
+}
+
+.bfields-app .bfields-admin:not(.bfields-admin--metabox) .bfields-settings-body .bfields-row--spaced .bfields-radios {
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+
 .bfields-app .bfields-radio {
 	display: inline-flex;
 	align-items: center;
@@ -640,13 +659,13 @@
 
 /* ---- MIME / tile grid ---- */
 
-/* The design's 178px tiles, five across at the 1185px column; a wider page
+/* The design's 180px tiles, five across at the 1185px column; a wider page
    adds columns instead of leaving the card's right half empty. */
 .bfields-app .bfields-mime-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, 178px);
-	gap: 14px;
-	margin-top: 20px;
+	grid-template-columns: repeat(auto-fill, 180px);
+	gap: 12px;
+	margin-top: 16px;
 }
 
 .bfields-app .bfields-mime {
@@ -664,6 +683,7 @@
 }
 
 .bfields-app .bfields-mime--on {
+	border-color: var(--bfields-tile-on-border);
 	background: #f4f6f8;
 }
 
@@ -736,7 +756,7 @@
 	padding: 0 14px;
 	border: 1px solid var(--bfields-border);
 	border-radius: 8px;
-	background: #fff;
+	background: var(--bfields-input-bg);
 	font-family: inherit;
 	font-size: 14px;
 	color: var(--bfields-row-title);
@@ -756,7 +776,7 @@
 	padding: 0 38px 0 14px;
 	border: 1px solid var(--bfields-border);
 	border-radius: 8px;
-	background: #f8fafc
+	background: var(--bfields-input-bg)
 		url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
 		no-repeat right 14px center;
 	appearance: none;
@@ -1008,7 +1028,7 @@
 }
 
 .bfields-app .bfields-btn--save:hover:not(:disabled) {
-	background: #2f45e0;
+	background: var(--bfields-save-hover);
 }
 
 .bfields-app .bfields-btn--ghost {
@@ -1147,15 +1167,15 @@
 
 .bfields-app .bfields-linkbtns {
 	display: flex;
-	gap: 10px;
+	gap: 8px;
 	flex: none;
 }
 
 .bfields-app .bfields-linkbtn {
-	height: 34px;
-	padding: 0 14px;
+	height: 31px;
+	padding: 0 12px;
 	border-radius: 6px;
-	font-size: 14px;
+	font-size: 12px;
 	font-weight: 600;
 	background: var(--bfields-info-bg);
 	color: var(--bfields-primary);
@@ -1183,22 +1203,39 @@
 
 .bfields-app .bfields-subcard__head {
 	display: flex;
-	align-items: flex-start;
+	align-items: center;
 	justify-content: space-between;
 	gap: 24px;
 }
 
 .bfields-app .bfields-subcard__title {
 	margin: 0;
-	font-size: 18px;
-	font-weight: 700;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 18px;
 	color: var(--bfields-heading);
 }
 
 .bfields-app .bfields-subcard__desc {
-	margin: 6px 0 0;
-	font-size: 14px;
+	margin: 4px 0 0;
+	font-size: 13px;
+	line-height: 16px;
 	color: var(--bfields-row-desc);
+}
+
+/* A tile grid's `after` HTML: the info callout under the grid. */
+.bfields-app .bfields-infobar.bfields-subcard__note {
+	margin-top: 16px;
+	padding: 16px;
+	font-size: 13px;
+	line-height: 16px;
+	color: var(--bfields-row-title);
+}
+
+/* On a Settings tab the tile card spans the panel, so its tiles start where
+   the rows' content does (Figma: card x=228, tiles x=260). */
+.bfields-app .bfields-admin:not(.bfields-admin--metabox) .bfields-panel:not(.bfields-panel--sidebar) .bfields-settings-body--flush > .bfields-row--card > .bfields-subcard {
+	margin-inline: -32px;
 }
 
 .bfields-app .bfields-infobar {
@@ -1246,7 +1283,7 @@
 .bfields-app .bfields-danger-card {
 	display: flex;
 	align-items: center;
-	gap: 18px;
+	gap: 16px;
 	margin-top: 26px;
 	padding: 21px 24px;
 	border: 1px solid var(--bfields-border);
@@ -1255,12 +1292,22 @@
 }
 
 .bfields-app .bfields-danger-card__icon {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
 	color: var(--bfields-off);
 	flex: none;
 }
 
 .bfields-app .bfields-danger-card .bfields-row__main {
 	flex: 1;
+}
+
+.bfields-app .bfields-danger-card .bfields-row__desc {
+	margin-top: 2px;
+	font-size: 12px;
+	line-height: 15px;
 }
 
 .bfields-app .bfields-content {
@@ -1273,6 +1320,29 @@
 	padding: 32px 0;
 	font-size: 14px;
 	color: var(--bfields-row-desc);
+}
+
+/* Search results: each section's matches under its own label. */
+.bfields-app .bfields-search-group__title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-block: 0;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--bfields-border);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 18px;
+	color: var(--bfields-heading);
+}
+
+.bfields-app .bfields-search-group__title svg {
+	color: var(--bfields-primary);
+	flex: none;
+}
+
+.bfields-app * + .bfields-search-group__title {
+	margin-top: 28px;
 }
 
 /* ============================================================
@@ -1477,7 +1547,8 @@
 
 .bfields-app .bfields-mode-grid {
 	display: grid;
-	grid-template-columns: repeat(2, 1fr);
+	/* minmax(0, …): a plain 1fr never shrinks below its tile's text and overflows a narrow box. */
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 20px;
 }
 
@@ -1489,6 +1560,7 @@
 
 .bfields-app .bfields-mode {
 	display: flex;
+	min-width: 0;
 	align-items: center;
 	gap: 14px;
 	padding: 16px;
@@ -1500,7 +1572,7 @@
 
 .bfields-app .bfields-mode--on {
 	border-color: var(--bfields-primary);
-	background: var(--bfields-strip);
+	background: var(--bfields-info-bg);
 }
 
 /* The inactive tile is near-white with a dark glyph in the reference — it does
@@ -1544,10 +1616,10 @@
 
 .bfields-app .bfields-mode__perks {
 	display: flex;
-	gap: 14px;
+	flex-wrap: wrap;
+	gap: 2px 14px;
 	margin-top: 5px;
 	font-size: 12px;
-	white-space: nowrap;
 	color: var(--bfields-reset-fg);
 }
 
@@ -1912,7 +1984,7 @@
 	height: 30px;
 	padding: 0 26px 0 10px;
 	border-color: #d9e3ec;
-	background-color: #fff;
+	background-color: var(--bfields-input-bg);
 	font-size: 12px;
 	color: #1e293b;
 	background-position: right 7px center;
@@ -2325,6 +2397,68 @@
 	background: var(--bfields-on);
 }
 
+/* The page frame's pill, set by the host's `bfields:stage-status` event (EditorShell). */
+.bfields-app .bfields-stagecard__status {
+	display: inline-flex;
+}
+
+.bfields-app .bfields-stage-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 22px;
+	margin-inline-start: 22px;
+	padding: 0 9px 0 8px;
+	border-radius: 999px;
+	background: #f1f5f9;
+	color: #475569;
+	font-size: 11px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.bfields-app .bfields-stage-status::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #94a3b8;
+}
+
+.bfields-app .bfields-stage-status--loading::before {
+	animation: bfields-stage-pulse 1s ease-in-out infinite alternate;
+}
+
+.bfields-app .bfields-stage-status--ready {
+	background: #e8faf4;
+	color: #207f60;
+}
+
+.bfields-app .bfields-stage-status--ready::before {
+	background: var(--bfields-on);
+}
+
+.bfields-app .bfields-stage-status--error {
+	background: #fef2f2;
+	color: #b91c1c;
+}
+
+.bfields-app .bfields-stage-status--error::before {
+	background: #ef4444;
+}
+
+@keyframes bfields-stage-pulse {
+	to {
+		opacity: 0.3;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bfields-app .bfields-stage-status--loading::before {
+		animation: none;
+	}
+}
+
 .bfields-app .bfields-devices {
 	display: flex;
 	gap: 7px;
@@ -2393,6 +2527,15 @@
 	border-radius: 50%;
 	background: #88a9d2;
 	flex: none;
+}
+
+.bfields-app .bfields-stagecard__note--error {
+	background: #fef2f2;
+	color: #b91c1c;
+}
+
+.bfields-app .bfields-stagecard__note--error::before {
+	background: #ef4444;
 }
 
 .bfields-app .bfields-stagecard__actions {
@@ -3144,7 +3287,7 @@ body.bfields-resizing * {
 	overflow: hidden;
 	border: 1px solid var(--bfields-border);
 	border-radius: 8px;
-	background: var(--bfields-card);
+	background: var(--bfields-input-bg);
 	color: var(--bfields-row-title);
 }
 
@@ -3231,7 +3374,7 @@ body.bfields-resizing * {
 }
 
 .bfields-app .bfields-number__step:hover:not(:disabled) {
-	background: var(--bfields-bg);
+	background: var(--bfields-field);
 	color: var(--bfields-row-title);
 }
 
@@ -3291,7 +3434,7 @@ body.bfields-resizing * {
 	overflow-y: hidden;
 	border: 1px solid var(--bfields-border);
 	border-radius: 8px;
-	background: var(--bfields-card);
+	background: var(--bfields-input-bg);
 	font-family: inherit;
 	font-size: 14px;
 	line-height: 20px;
@@ -3586,6 +3729,29 @@ body.bfields-resizing * {
 	max-inline-size: none;
 }
 
+/* The page editor's column is too narrow for a URL beside its title: it goes under the title and fills the line. */
+.bfields-app .bfields-editor-page .bfields-row--media:has(> .bfields-row__control > .bfields-media--url) {
+	flex-wrap: wrap;
+}
+
+.bfields-app .bfields-editor-page .bfields-row--media > .bfields-row__control:has(> .bfields-media--url) {
+	flex: 1 1 100%;
+	min-width: 0;
+	max-width: 100%;
+}
+
+/* Under the title: the editor's 38px icon plus its 15px margin. */
+.bfields-app .bfields-editor-page .bfields-row--media > .bfields-row__icon ~ .bfields-row__control:has(> .bfields-media--url) {
+	margin-inline-start: 0;
+	padding-inline-start: 53px;
+}
+
+.bfields-app .bfields-editor-page .bfields-row--media > .bfields-row__control > .bfields-media--url,
+.bfields-app .bfields-editor-page .bfields-row--media > .bfields-row__control > .bfields-media--url .bfields-media__input {
+	flex: 1 1 auto;
+	inline-size: auto;
+}
+
 /* A host's button in an adornment slot stands at the row's 40px, beside Upload. */
 .bfields-app .bfields-row .bfields-row__control > .bfields-btn--soft {
 	height: 40px;
@@ -3634,8 +3800,8 @@ body.bfields-resizing * {
 	outline-offset: 1px;
 }
 
-/* `transparent` and '' (use the default) read as "no colour", not as the
-   brand blue the design's swatch falls back to. */
+/* `transparent` reads as "no colour", not as the brand blue the design's
+   swatch falls back to. */
 .bfields-app .bfields-colorpick__swatch--empty,
 .bfields-app .bfields-colorpanel__preview {
 	background-color: #fff;
@@ -3655,6 +3821,16 @@ body.bfields-resizing * {
 }
 
 .bfields-app .bfields-colorpick__swatch--empty {
+	box-shadow: inset 0 0 0 1px var(--bfields-border);
+}
+
+/* '' with no default: "nothing set", slashed so it never reads as Transparent. */
+.bfields-app .bfields-colorpick__swatch--none,
+.bfields-app .bfields-colorpanel__preview--none {
+	background: #fff linear-gradient(to top right, transparent calc(50% - 0.75px), #94a3b8 calc(50% - 0.75px), #94a3b8 calc(50% + 0.75px), transparent calc(50% + 0.75px));
+}
+
+.bfields-app .bfields-colorpick__swatch--none {
 	box-shadow: inset 0 0 0 1px var(--bfields-border);
 }
 
@@ -3852,7 +4028,7 @@ body.bfields-resizing * {
 	block-size: 44px;
 	border: 1px solid var(--bfields-border);
 	border-radius: 8px;
-	background: #f8fafc;
+	background: var(--bfields-input-bg);
 	color: var(--bfields-row-title);
 }
 
@@ -4283,7 +4459,7 @@ body.bfields-resizing * {
 	height: 30px;
 	padding: 0 26px 0 10px;
 	border-color: #d9e3ec;
-	background-color: #fff;
+	background-color: var(--bfields-input-bg);
 	background-position: right 7px center;
 	font-size: 12px;
 	color: #1e293b;

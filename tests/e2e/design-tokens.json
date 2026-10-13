@@ -34,9 +34,9 @@
     },
     ".bfields-search input": {
       "height": "44px",
-      "paddingLeft": "52px",
+      "paddingLeft": "79px",
       "borderRadius": "8px",
-      "fontSize": "15px"
+      "fontSize": "13px"
     },
     ".bfields-row": {
       "paddingTop": "15.9px",
@@ -79,8 +79,8 @@
       "height": "18px"
     },
     ".bfields-mime-grid": {
-      "gap": "14px",
-      "marginTop": "20px"
+      "gap": "12px",
+      "marginTop": "16px"
     },
     ".bfields-mime": {
       "height": "50px",
@@ -98,14 +98,14 @@
       "borderRadius": "10px"
     },
     ".bfields-subcard__title": {
-      "fontSize": "18px",
-      "fontWeight": "700"
+      "fontSize": "15px",
+      "fontWeight": "600"
     },
     ".bfields-linkbtn": {
-      "height": "34px",
-      "paddingLeft": "14px",
+      "height": "31px",
+      "paddingLeft": "12px",
       "borderRadius": "6px",
-      "fontSize": "14px",
+      "fontSize": "12px",
       "fontWeight": "600"
     },
     ".bfields-segmented": {
@@ -120,7 +120,7 @@
       "fontSize": "13px"
     },
     ".bfields-btn--save": {
-      "backgroundColor": "rgb(59, 82, 246)",
+      "backgroundColor": "rgb(27, 92, 240)",
       "color": "rgb(255, 255, 255)"
     },
     ".bfields-btn--reset": {
@@ -165,7 +165,7 @@
     ".bfields-danger-card": {
       "padding": "21px 24px",
       "borderRadius": "10px",
-      "columnGap": "18px"
+      "columnGap": "16px"
     },
     ".bfields-infobar": {
       "padding": "16px 20px",
@@ -354,7 +354,7 @@
     }
   },
   "grids": {
-    ".bfields-mime-grid": "178px 178px 178px 178px 178px"
+    ".bfields-mime-grid": "180px 180px 180px 180px 180px"
   },
   "screens": {
     "viewer editor": {
