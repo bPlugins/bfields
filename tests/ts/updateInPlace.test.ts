@@ -943,6 +943,18 @@ describe('adoptNotices()', () => {
 		expect(adoptNotices(doc)).toBe(0);
 		expect(document.querySelectorAll('.bp3d-analytics-notice')).toHaveLength(1);
 	});
+
+	test('a live notice whose emoji wp-emoji turned into images is not copied again', () => {
+		fixture();
+		document
+			.querySelector('.wrap')
+			?.insertAdjacentHTML('afterbegin', '<div class="notice jn_notice"><p>Site URL <a href="#"><img draggable="false" role="img" class="emoji" alt="📋" src="x.svg"></a></p></div>');
+
+		const doc = new DOMParser().parseFromString('<div id="wpbody-content"><div class="notice jn_notice"><p>Site URL <a href="#">📋</a></p></div></div>', 'text/html');
+
+		expect(adoptNotices(doc)).toBe(0);
+		expect(document.querySelectorAll('.jn_notice')).toHaveLength(1);
+	});
 });
 
 describe('EditorShell', () => {
