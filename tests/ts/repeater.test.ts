@@ -28,7 +28,6 @@ const sub = (id: string, extra: Partial<Field> = {}): Field => ({
 	before: '',
 	after: '',
 	class: '',
-	pro: false,
 	display: false,
 	layout: '',
 	icon: '',
@@ -52,7 +51,7 @@ type Mounted = {
 	q: <T extends Element = HTMLElement>(selector: string) => T[];
 };
 
-function mount(field: Field, initial: FieldValue, locked = false): Mounted {
+function mount(field: Field, initial: FieldValue): Mounted {
 	const emitted: FieldValue[] = [];
 
 	function Host() {
@@ -64,7 +63,6 @@ function mount(field: Field, initial: FieldValue, locked = false): Mounted {
 			field,
 			value,
 			values: {},
-			locked,
 			onChange: (next: FieldValue) => {
 				emitted.push(next);
 				setValue(next);
@@ -139,12 +137,6 @@ describe('pure helpers', () => {
 		const fields = [sub('label'), sub('note', { default: 'n' }), sub('info', { display: true, type: 'content', core: 'display' })];
 
 		expect(blankRow(fields)).toEqual({ label: '', note: 'n' });
-	});
-
-	test('a blank row leaves out locked `pro` sub-fields, so a new row never saves them', () => {
-		const fields = [sub('label'), sub('invalid', { pro: true, default: '1' })];
-
-		expect(blankRow(fields)).toEqual({ label: '' });
 	});
 
 	test('the row title is prefix and number, then the first field (file name for an upload)', () => {
@@ -281,16 +273,6 @@ describe('the rendered list', () => {
 		expect(stored[1]).not.toBe(stored[0]);
 		expect(stored[1]!.nested).not.toBe(stored[0]!.nested);
 		expect(JSON.stringify(stored)).not.toContain('__id');
-	});
-
-	test('a locked list renders but never writes', () => {
-		const m = mount(group(), rows(), true);
-
-		press(m.q('[data-part="handle"]')[0]!, 'ArrowDown');
-		click(m.q('.bfields-repeater__add')[0]!);
-
-		expect(m.emitted).toHaveLength(0);
-		expect(m.q<HTMLButtonElement>('.bfields-repeater-row__remove').every((button) => button.disabled)).toBe(true);
 	});
 
 	test('row tabs move with the arrow keys and show one tab of fields', () => {

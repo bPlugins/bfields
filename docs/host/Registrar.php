@@ -23,9 +23,6 @@ if (!defined('ABSPATH')) {
 
 final class Registrar
 {
-    /** Rows the free field sets lock with this class become `pro`: shown locked, left out of the save. */
-    const PRO_CLASS = '{prefix}-readonly';
-
     /** Custom types mapped onto `dimension` in AdminUi::typeMap(); they get `'responsive' => true`. */
     const RESPONSIVE_TYPES = ['{prefix}_responsive_dimensions'];
 
@@ -193,10 +190,6 @@ final class Registrar
 
             if (in_array($field['type'] ?? '', self::RESPONSIVE_TYPES, true)) {
                 $fields[$i]['responsive'] = true;
-            }
-
-            if (isset($field['class']) && is_string($field['class']) && preg_match('/(^|\s)' . preg_quote(self::PRO_CLASS, '/') . '(\s|$)/', $field['class'])) {
-                $fields[$i]['pro'] = true;
             }
 
             if (!empty($field['fields']) && is_array($field['fields'])) {

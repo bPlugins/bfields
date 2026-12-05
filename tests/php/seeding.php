@@ -23,7 +23,7 @@
  *      what it seeds), key order included, and keeps that key after it.
  *
  * Allowed differences, and nothing else:
- *   - keys bfields does not seed: display types and `pro` placeholders (3.3);
+ *   - keys bfields does not seed: display types (3.3);
  *   - a single-value button_set whose default is an array is seeded as its
  *     first element (3.1 — the array sends Shortcode into multiple mode).
  */
@@ -117,8 +117,6 @@ foreach ($screens as $unique => $required) {
 			$type = isset($raw[$id]['type']) ? $raw[$id]['type'] : '';
 			if (in_array($type, Schema::DISPLAY_TYPES, true)) {
 				$report->note("not seeded by design (3.3): display type ({$type})");
-			} elseif (!empty($raw[$id]['pro'])) {
-				$report->note('not seeded by design (3.3): pro placeholder');
 			} else {
 				$report->fail("{$unique} / {$id}: Codestar seeds it, bfields does not (" . bfields_show($value) . ')');
 			}

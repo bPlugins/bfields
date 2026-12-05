@@ -39,7 +39,6 @@ const field = (extra: Partial<Field> = {}): Field => ({
 	before: '',
 	after: '',
 	class: '',
-	pro: false,
 	display: false,
 	layout: '',
 	icon: '',
@@ -265,11 +264,6 @@ describe('colour panel', () => {
 		expect(emitted).toEqual(['rgba(0, 0, 0, 0.5)']);
 	});
 
-	test('locked: the button does not open', () => {
-		const { container } = mount(Color, colour(), '#123456', { locked: true });
-		click(container.querySelector('.bfields-colorpick'));
-		expect(container.querySelector('.bfields-colorpanel')).toBeNull();
-	});
 });
 
 describe('source select', () => {
@@ -367,14 +361,6 @@ describe('source select', () => {
 		expect(many.emitted).toEqual([['14']]);
 	});
 
-	test('locked: nothing can be searched or removed', async () => {
-		jest.useFakeTimers();
-		api.requestChoices.mockResolvedValue([{ value: '12', label: 'Chair' }]);
-		const { container } = mount(SourceSelect, source(), '12', { locked: true });
-		await flush();
-		expect((container.querySelector('.bfields-source__remove') as HTMLButtonElement).disabled).toBe(true);
-		expect((container.querySelector('.bfields-source__value') as HTMLButtonElement).disabled).toBe(true);
-	});
 });
 
 describe('checklist', () => {

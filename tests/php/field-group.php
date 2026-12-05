@@ -94,7 +94,7 @@ $wrapped = array(
 			),
 			array('id' => 'fg_empty', 'type' => 'field_group', 'title' => 'Empty', 'fields' => array()),
 			array('id' => 'locked', 'type' => 'field_group', 'fields' => array(
-				array('id' => 'placeholder', 'type' => 'text', 'pro' => true),
+				array('id' => 'placeholder', 'type' => 'text'),
 			)),
 		),
 	),

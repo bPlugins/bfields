@@ -13,7 +13,7 @@ section numbers in the source comments refer to it.
 bfields is not installed on its own. Plugins vendor it: **3D Viewer**
 (`3d-viewer` on WordPress.org) at `vendor/bfields/`, and 3D Viewer Premium at
 `lib/bfields/`. This repository is the human-readable source of that copy. Each vendored
-release is tagged here (`v1.1.2`, …); the version is `const VERSION` in
+release is tagged here (`v1.1.3`, …); the version is `const VERSION` in
 `php/includes/load.php`, so you can check out the matching tag.
 
 **Download:** [`bfields.zip`](https://github.com/bPlugins/bfields/releases/latest/download/bfields.zip)
@@ -21,7 +21,7 @@ release is tagged here (`v1.1.2`, …); the version is `const VERSION` in
 `build/`, `languages/`, `README.md`, `LICENSE` and `composer.json`. Every
 version, with its source archive and checksum, is on the
 [Releases](https://github.com/bPlugins/bfields/releases) page; a specific one is
-`https://github.com/bPlugins/bfields/releases/download/v1.1.2/bfields.zip`.
+`https://github.com/bPlugins/bfields/releases/download/v1.1.3/bfields.zip`.
 
 | Shipped in the plugin's bfields folder | Built from |
 | --- | --- |
@@ -34,7 +34,7 @@ version, with its source archive and checksum, is on the
 To rebuild the compiled files (Node 20 or later):
 
 ```bash
-git checkout v1.1.2        # the version the plugin ships
+git checkout v1.1.3        # the version the plugin ships
 npm ci
 npm run build              # wp-scripts (webpack) → build/
 ```
@@ -324,8 +324,7 @@ Copy them rather than premium's own. They cover:
 - the nonce switch endpoint that honours `redirect_to`, and the first-run
   notice;
 - `bfields_fallback_url`, `bfields_is_rest_request()` for REST registration,
-  and the `bfields_type_map` recipe;
-- mapping locked upsell rows to `pro`.
+  and the `bfields_type_map` recipe.
 
 Every screen goes through `Registrar`, whole, to one framework per request.
 
@@ -374,11 +373,10 @@ row, `onChange` writes the row's own sub-field, safely after the modal closes:
 const { createElement: el } = wp.element;
 const { __ } = wp.i18n;
 
-function CloudButton({ onChange, locked }) {
+function CloudButton({ onChange }) {
     return el('button', {
         type: 'button',
         className: 'button',
-        disabled: locked,
         onClick: () => openCloudPicker({
             title: __('Choose a 3D model', 'my-plugin'),
             onSelect: (file) => onChange(file.url), // the canonical URL; sign it at render time

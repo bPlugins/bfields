@@ -11,7 +11,7 @@
  *      it: query_args it sends are ignored, and `include` ids outside the
  *      scope (a private post, another post type) resolve to nothing.
  *   3. Only a user who can save the screen may list it. An unknown field,
- *      a locked `pro` field and an unsupported source are refused.
+ *      and an unsupported source are refused.
  *   4. `query_args` never reach the browser (Schema::for_client()).
  *   5. A refused user never builds the schema (it runs every `content` and
  *      `callback` closure on the screen).
@@ -48,7 +48,6 @@ Codestar::createSection($box, array('title' => 'Choices', 'fields' => array(
 	array('id' => 'pick_group', 'type' => 'field_group', 'title' => 'Picks', 'fields' => array(
 		array('id' => 'pick', 'type' => 'select', 'options' => 'posts', 'chosen' => true, 'ajax' => true, 'query_args' => array('post_type' => 'page')),
 	)),
-	array('id' => 'locked', 'type' => 'select', 'options' => 'posts', 'pro' => true),
 	array('id' => 'who', 'type' => 'select', 'options' => 'users'),
 	array('id' => 'rows', 'type' => 'group', 'fields' => array(
 		array('id' => 'cat', 'type' => 'select', 'options' => 'categories'),
@@ -193,7 +192,6 @@ try {
 
 	// 3. Refusals.
 	foreach (array(
-		array($box, 'locked', 404, 'a locked pro field'),
 		array($box, 'who', 404, 'an unsupported source (users)'),
 		array($box, 'nope', 404, 'an unknown field'),
 		array('_bfields_test_unregistered_', 'pick', 404, 'an unregistered screen'),

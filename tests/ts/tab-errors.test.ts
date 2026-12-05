@@ -12,7 +12,7 @@ import type { BootPayload, Field, Section } from '../../ui/core/types';
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 const field = (id: string, fields?: Field[]): Field =>
-	({ id, type: 'text', core: 'text', title: id, subtitle: '', desc: '', before: '', after: '', class: '', pro: false, display: false, layout: '', icon: '', props: {}, default: '', ...(fields ? { fields } : {}) }) as unknown as Field;
+	({ id, type: 'text', core: 'text', title: id, subtitle: '', desc: '', before: '', after: '', class: '', display: false, layout: '', icon: '', props: {}, default: '', ...(fields ? { fields } : {}) }) as unknown as Field;
 const section = (id: string, fields: Field[]): Section => ({ id, slug: id, title: id.toUpperCase(), icon: '', layout: 'rows', fields });
 
 describe('tab error markers', () => {

@@ -36,7 +36,6 @@ const sub = (id: string, extra: Partial<Field> = {}): Field => ({
 	before: '',
 	after: '',
 	class: '',
-	pro: false,
 	display: false,
 	layout: '',
 	icon: '',

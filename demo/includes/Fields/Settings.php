@@ -7,8 +7,8 @@
  * the real ones, because the demo is only worth looking at if the controls it
  * renders are the controls the product renders.
  *
- * Three keys here are bfields additions that Codestar ignores — `icon`,
- * `layout`, `pro`. That is what lets ONE array serve both renderers: CSF reads
+ * Two keys here are bfields additions that Codestar ignores — `icon` and
+ * `layout`. That is what lets ONE array serve both renderers: CSF reads
  * only the keys it knows, so a field file can carry the presentation the new UI
  * needs without the old one noticing.
  *
@@ -235,9 +235,7 @@ final class Settings
 					'id'       => 'analytics_export',
 					'type'     => 'switcher',
 					'title'    => __('CSV export', 'bfields-demo'),
-					'subtitle' => __('Available on the Pro licence.', 'bfields-demo'),
 					'icon'     => 'save',
-					'pro'      => true,
 				),
 			),
 		);

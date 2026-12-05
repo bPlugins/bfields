@@ -26,7 +26,6 @@ const base = {
 	before: '',
 	after: '',
 	class: '',
-	pro: false,
 	display: false,
 	layout: '',
 	icon: '',

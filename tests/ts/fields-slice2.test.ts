@@ -33,7 +33,6 @@ const field = (extra: Partial<Field> = {}): Field => ({
 	before: '',
 	after: '',
 	class: '',
-	pro: false,
 	display: false,
 	layout: '',
 	icon: '',
@@ -180,13 +179,6 @@ describe('number and spinner', () => {
 		expect(stepValue('abc', 1, { step: 1 })).toBeNull();
 	});
 
-	test('locked: no step, no write', () => {
-		const m = mount(NumberField, spinner(), '5', { locked: true });
-
-		click(m.container.querySelectorAll('.bfields-number__step')[1]);
-		expect(m.emitted).toEqual([]);
-		expect((m.container.querySelector('input') as HTMLInputElement).disabled).toBe(true);
-	});
 });
 
 describe('textarea', () => {
@@ -315,8 +307,8 @@ describe('code editor', () => {
 	});
 
 	test('a non-CSS mode is not linted', () => {
-		expect(editorSettings({ codemirror: { lint: true } }, { mode: 'htmlmixed' }, false).codemirror?.lint).toBe(false);
-		expect(editorSettings(undefined, undefined, true).codemirror).toMatchObject({ mode: 'css', readOnly: 'nocursor' });
+		expect(editorSettings({ codemirror: { lint: true } }, { mode: 'htmlmixed' }).codemirror?.lint).toBe(false);
+		expect(editorSettings(undefined, undefined).codemirror).toMatchObject({ mode: 'css' });
 	});
 });
 
@@ -443,11 +435,4 @@ describe('fieldset', () => {
 		expect(m.emitted).toEqual([{ width: '', height: '2.5', depth: '' }]);
 	});
 
-	test('locked: every input disabled, nothing written', () => {
-		const m = mount(Fieldset, realSize, { width: '1', height: '2', depth: '3' }, { locked: true });
-
-		expect((m.container.querySelector('fieldset') as HTMLFieldSetElement).disabled).toBe(true);
-		type(m.container.querySelector('#bf-f-width') as Element, '9');
-		expect(m.emitted).toEqual([]);
-	});
 });

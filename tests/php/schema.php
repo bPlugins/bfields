@@ -12,9 +12,8 @@
  *   3. A screen's `args['defaults']` override goes through the same rule.
  *   4. `dimensions` and `spacing` with no `units` get Codestar's px, %, em.
  *      Authored units are kept.
- *   5. A `pro` sub-field's stored value in a group row passes through a save
- *      unchanged (it is never edited, and dropping it lost Pro data during a
- *      licence lapse); its non-pro siblings are written as before.
+ *   5. A group row keeps its declared values and any undeclared key through
+ *      a save.
  *   6. A dependency rule on a single select carries the select's options and
  *      what Codestar's form shows for a stale value, and both engines read a
  *      stale value as that (tests/fixtures/stale-select-cases.json, which
@@ -69,11 +68,11 @@ Codestar::createSection($box, array('title' => 'Schema', 'fields' => array(
 		array('id' => 'by_row_tpl', 'type' => 'text', 'dependency' => array('tpl', '==', 'none')),
 		array('id' => 'by_root_tpl', 'type' => 'text', 'dependency' => array('tpl', '==', 'none', 'all')),
 		array('id' => 'free_text', 'type' => 'text'),
-		array('id' => 'locked', 'type' => 'text', 'pro' => true),
-		array('id' => 'invalid', 'type' => 'switcher', 'pro' => true),
+		array('id' => 'locked', 'type' => 'text'),
+		array('id' => 'invalid', 'type' => 'switcher'),
 		array('id' => 'inner', 'type' => 'group', 'fields' => array(
 			array('id' => 'inner_free', 'type' => 'text'),
-			array('id' => 'inner_locked', 'type' => 'text', 'pro' => true),
+			array('id' => 'inner_locked', 'type' => 'text'),
 		)),
 	)),
 )));
@@ -117,8 +116,8 @@ foreach (array(
 	}
 }
 
-// 5. `pro` sub-fields in rows.
-$report->count('pro sub-field rows');
+// 5. Group rows keep declared and undeclared keys.
+$report->count('group row keys');
 $saved = \BFields\Sanitizer::field(array(
 	array('__id' => 'r1', 'free_text' => 'kept', 'locked' => 'placeholder', 'invalid' => '1', 'extra' => 'x', 'inner' => array(
 		array('inner_free' => 'a', 'inner_locked' => 'b'),
@@ -130,7 +129,7 @@ $expected = array(
 	)),
 );
 if (!bfields_identical($expected, $saved)) {
-	$report->fail('pro sub-fields: expected ' . bfields_show($expected) . ', got ' . bfields_show($saved));
+	$report->fail('group row keys: expected ' . bfields_show($expected) . ', got ' . bfields_show($saved));
 }
 
 // 6. Stale single-select controllers.
@@ -184,4 +183,4 @@ if (array(array('a')) !== $hydrated['segment'] || array(array('a')) !== \BFields
 	$report->fail('button_set: a nested array was not kept as it is: ' . bfields_show($hydrated['segment']));
 }
 
-$report->finish('a missing select key holds what Codestar\'s form posts, seeding is unchanged, unit lists are Codestar\'s, `pro` sub-fields pass through saved rows, and stale selects read as Codestar shows them.');
+$report->finish('a missing select key holds what Codestar\'s form posts, seeding is unchanged, unit lists are Codestar\'s, group rows keep their keys, and stale selects read as Codestar shows them.');

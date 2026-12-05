@@ -108,7 +108,7 @@ const declares = (sections: Section[], id: string): boolean =>
 
 /** Every storable field in a section, nested ones excluded: they reset with their parent. */
 const resettable = (fields: Field[]): Field[] =>
-	fields.filter((field) => field.id !== '' && !field.display && !field.pro && 'default' in field);
+	fields.filter((field) => field.id !== '' && !field.display && 'default' in field);
 
 export default function EditorShell({ boot, store, input }: Props) {
 	const { schema, editor } = boot;
