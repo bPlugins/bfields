@@ -452,9 +452,9 @@ $render($tid, $page_args);
 
 // 11. A stored value holding the end sentinel cannot cut the payload short.
 $report->count('sentinel');
-$encoded = Metabox::encode_response(array('values' => (object) array('f' => 'x BFIELDS-UIP-END y BFIELDS-UIP-BEGIN')));
-$inner   = substr($encoded, strlen('BFIELDS-UIP-BEGIN'), -strlen('BFIELDS-UIP-END'));
-if (false !== strpos($inner, 'BFIELDS-UIP-') || 'x BFIELDS-UIP-END y BFIELDS-UIP-BEGIN' !== (json_decode($inner, true)['values']['f'] ?? null)) {
+$encoded = Metabox::encode_response(array('values' => (object) array('f' => 'x </BFIELDS-UIP> y <BFIELDS-UIP>')));
+$inner   = substr($encoded, strlen('<BFIELDS-UIP>'), -strlen('</BFIELDS-UIP>'));
+if (false !== strpos($inner, '<') || 'x </BFIELDS-UIP> y <BFIELDS-UIP>' !== (json_decode($inner, true)['values']['f'] ?? null)) {
 	$report->fail('sentinel: expected it escaped inside the JSON, got ' . $encoded);
 }
 

@@ -13,7 +13,7 @@ section numbers in the source comments refer to it.
 bfields is not installed on its own. Plugins vendor it: **3D Viewer**
 (`3d-viewer` on WordPress.org) at `vendor/bfields/`, and 3D Viewer Premium at
 `lib/bfields/`. This repository is the human-readable source of that copy. Each vendored
-release is tagged here (`v1.1.3`, …); the version is `const VERSION` in
+release is tagged here (`v1.1.4`, …); the version is `const VERSION` in
 `php/includes/load.php`, so you can check out the matching tag.
 
 **Download:** [`bfields.zip`](https://github.com/bPlugins/bfields/releases/latest/download/bfields.zip)
@@ -21,7 +21,7 @@ release is tagged here (`v1.1.3`, …); the version is `const VERSION` in
 `build/`, `languages/`, `README.md`, `LICENSE` and `composer.json`. Every
 version, with its source archive and checksum, is on the
 [Releases](https://github.com/bPlugins/bfields/releases) page; a specific one is
-`https://github.com/bPlugins/bfields/releases/download/v1.1.3/bfields.zip`.
+`https://github.com/bPlugins/bfields/releases/download/v1.1.4/bfields.zip`.
 
 | Shipped in the plugin's bfields folder | Built from |
 | --- | --- |
@@ -34,7 +34,7 @@ version, with its source archive and checksum, is on the
 To rebuild the compiled files (Node 20 or later):
 
 ```bash
-git checkout v1.1.3        # the version the plugin ships
+git checkout v1.1.4        # the version the plugin ships
 npm ci
 npm run build              # wp-scripts (webpack) → build/
 ```
@@ -254,8 +254,8 @@ device values, unless the host gives Codestar a field type that posts them.
   sent to the same `post.php` with `fetch`, plus a `bfields_in_place` marker,
   so core's nonce, `edit_post()`, every `save_post` hook and `Metabox::save()`
   run as today. `Metabox::redirect_location()` (on `redirect_post_location`,
-  `PHP_INT_MAX`) then answers with JSON between `BFIELDS-UIP-BEGIN` and
-  `BFIELDS-UIP-END` instead of the 302. Anything unusual navigates or uses the
+  `PHP_INT_MAX`) then answers with JSON between `<BFIELDS-UIP>` and
+  `</BFIELDS-UIP>` instead of the 302. Anything unusual navigates or uses the
   native submit, and a save is never retried on its own
   (`ui/layout/updateInPlace.ts`). `update_in_place_boxes` lists extra POST
   names that may travel in place. Filters: `bfields_update_in_place` (host
