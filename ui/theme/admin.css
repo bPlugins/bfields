@@ -1232,10 +1232,15 @@
 	color: var(--bfields-row-title);
 }
 
-/* On a Settings tab the tile card spans the panel, so its tiles start where
-   the rows' content does (Figma: card x=228, tiles x=260). */
-.bfields-app .bfields-admin:not(.bfields-admin--metabox) .bfields-panel:not(.bfields-panel--sidebar) .bfields-settings-body--flush > .bfields-row--card > .bfields-subcard {
-	margin-inline: -32px;
+/* A Settings tab's tile card keeps the rows' column: pulling it 32px past the
+   panel padding (the earlier Figma reading) made its frame stick out beside
+   every other row. */
+
+/* Inside the row column the card's 32px padding leaves too little room on a phone. */
+@media (max-width: 600px) {
+	.bfields-app .bfields-settings-body--flush > .bfields-row--card > .bfields-subcard {
+		padding: 20px 16px;
+	}
 }
 
 .bfields-app .bfields-infobar {
@@ -1380,6 +1385,11 @@
 		gap: 16px;
 	}
 
+	/* Keeps the logo 12px from its title with the narrower gap. */
+	.bfields-app .bfields-settings-head__logo {
+		margin-inline-end: -4px;
+	}
+
 	.bfields-app .bfields-search + .bfields-tabs-switch {
 		margin-inline-start: 0;
 	}
@@ -1397,6 +1407,16 @@
 	.bfields-app .bfields-row__control {
 		flex-basis: 100%;
 		padding-inline-start: 58px;
+	}
+
+	/* The danger card's control takes the same full line, so its label keeps the row's width
+	   instead of shrinking to nothing; indented past the 36px icon and the 16px gap. */
+	.bfields-app .bfields-danger-card {
+		flex-wrap: wrap;
+	}
+
+	.bfields-app .bfields-danger-card .bfields-row__control {
+		padding-inline-start: 52px;
 	}
 
 	.bfields-app .bfields-slider input[type="range"] {

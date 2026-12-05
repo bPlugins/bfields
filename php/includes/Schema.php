@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.WP.I18n.TextDomainMismatch -- bundled library with its own text domain.
 /**
  * bfields — schema normaliser.
  *
@@ -347,7 +348,7 @@ final class Schema
 				_doing_it_wrong(
 					__METHOD__,
 					esc_html__('A "field_group" holds no value: its "default" and "responsive" keys are ignored. Set them on its fields.', 'bfields'),
-					'1.0.0'
+					'1.1.0'
 				);
 			}
 
@@ -356,13 +357,13 @@ final class Schema
 					_doing_it_wrong(
 						__METHOD__,
 						esc_html__('A "field_group" inside another "field_group" is not drawn as its own card; its fields join the outer group.', 'bfields'),
-						'1.0.0'
+						'1.1.0'
 					);
 				} elseif ('' === $tag && defined('WP_DEBUG') && WP_DEBUG) {
 					_doing_it_wrong(
 						__METHOD__,
 						esc_html__('A "field_group" inside a repeater row or a fieldset is not drawn as a card; its fields are shown flat.', 'bfields'),
-						'1.0.0'
+						'1.1.0'
 					);
 				}
 				foreach (self::flatten($children, $section, $groups, $tag) as $child) {
@@ -452,7 +453,7 @@ final class Schema
 							esc_html__('The field_group id "%s" is also used by a field or another group on this screen. Group ids are never stored, but they must be unique.', 'bfields'),
 							esc_html($group['id'])
 						),
-						'1.0.0'
+						'1.1.0'
 					);
 				}
 				$groups[$group['id']] = true;
@@ -530,7 +531,7 @@ final class Schema
 				_doing_it_wrong(
 					__METHOD__,
 					esc_html__('A "field_group" dependency and a field dependency inside it disagree on the global (4th) flag; Codestar applies one flag to both.', 'bfields'),
-					'1.0.0'
+					'1.1.0'
 				);
 			}
 
