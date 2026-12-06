@@ -1,9 +1,8 @@
 /**
  * bfields — `link`.
  *
- * STAND-IN — ui/fields/claude/. The design repo never drew this control, so it
- * was composed from the design's tokens rather than transcribed from a frame.
- * Replace this file when the real design lands; see ./README.md.
+ * Stand-in (ui/fields/standin/): the design has no link picker, so this
+ * control is composed from the design's tokens. See ./README.md.
  *
  * Stored as {url,text,target} — three strings, patched in place. `target` is
  * '_blank' or '', never a boolean: Codestar writes the value straight into the

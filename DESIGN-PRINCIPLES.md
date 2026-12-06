@@ -113,14 +113,14 @@ Danger card 21px 24px, 16px gap, trash icon 18px in a 36×36 box, description 12
 the editor `clamp(180px, 70% - 100px, 360px)` (Figma's text column); the row is `flex-wrap: wrap;
 justify-content: flex-end; row-gap: 10px`, so a control that does not fit beside
 a 180px title takes its own line, still right-aligned. A row that fits does not
-wrap and its pixels do not change (`claude.css`, "a control too wide for its
+wrap and its pixels do not change (`standin.css`, "a control too wide for its
 row"). Other row kinds keep their own rule:
 
 | Row kind | Rule | Set by |
 | --- | --- | --- |
 | `--wide` (repeater, fieldset, mode grid, media inside a row) | control always on its own line, `flex: 1 0 100%`, 12px under the title | `FieldRenderer.tsx:328` |
 | `--fill` (text, code) | title fixed 240px, 11px top pad; control fills the rest | `FieldRenderer.tsx:336` |
-| nested (repeater body, fieldset) | title `flex: 1 1 220px`, wraps | `claude.css` |
+| nested (repeater body, fieldset) | title `flex: 1 1 220px`, wraps | `standin.css` |
 | ≤782px viewport | every row wraps; control indented 58px | `admin.css`, narrow screens |
 
 A new control never sets its own width to beat the column; it declares a core,
@@ -253,7 +253,7 @@ A new control uses these tokens and does not reintroduce the old values.
 - Every selector is `.bfields-app .bfields-x` (0,2,0), so it beats wp-admin's
   `input[type=text]` (0,1,1). All of them, modifiers included; a partly scoped
   sheet ranks a modifier below its own base rule. CI checks `admin.css` and
-  `claude.css` with comments stripped (`.github/workflows/ci.yml`).
+  `standin.css` with comments stripped (`.github/workflows/ci.yml`).
 - Nothing selects `html`, `body` or a bare element outside `.bfields-app`; the one
   exception is the opt-in `body.bfields-screen` background (`base.css`).
 - Element resets are `.bfields-app :where(el)` (0,1,0) and `base.css` loads first,
@@ -274,7 +274,7 @@ A new control uses these tokens and does not reintroduce the old values.
 
 A component's job ends at the store, and the store holds the Codestar wire shape.
 A designed replacement keeps **exactly** the shape in its stand-in's header
-(`ui/fields/claude/*.tsx`), patches objects instead of rebuilding them (key order
+(`ui/fields/standin/*.tsx`), patches objects instead of rebuilding them (key order
 is bytes), never writes on mount, open or focus, and never normalises what it did
 not change.
 

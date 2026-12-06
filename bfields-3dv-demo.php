@@ -2,7 +2,7 @@
 /**
  * Plugin Name: bfields — 3D Viewer Demo
  * Description: A development-only demo host that rebuilds 3D Viewer Premium's admin screens — the Settings page, the Add New viewer editor and the WooCommerce product box — on bfields. Sandboxed storage keys and a sandboxed post type: it cannot touch 3D Viewer's real data. NOT part of the framework and never shipped in dist/bfields.zip.
- * Version: 1.1.4
+ * Version: 1.1.5
  * Author: bPlugins
  * License: GPL-2.0-or-later
  * Requires PHP: 7.4

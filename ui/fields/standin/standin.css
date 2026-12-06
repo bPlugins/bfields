@@ -1,13 +1,12 @@
 /*
  * bfields — stand-in field styles.
  *
- * The rules for the stand-ins left in ui/fields/claude/ (Link, ImageTiles),
+ * The rules for the stand-ins left in ui/fields/standin/ (Link, ImageTiles),
  * and the composed row layouts and states the design never drew (wide, fill
  * and wrapping rows, the selector chip's width, the meta box's title column,
  * the `below` slot, titled display rows, a multiple select, the pressed
  * dimensions link). Nothing below was measured: it is composed from the
- * design's tokens and its existing classes. Delete a block when the real
- * design for it lands (see ./README.md).
+ * design's tokens and its existing classes (see ./README.md).
  *
  * Same scoping rule as admin.css: every selector is `.bfields-app .x`, which
  * outranks wp-admin's attribute-selector control styles at (0,1,1).

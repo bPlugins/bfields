@@ -1,11 +1,10 @@
 /**
  * bfields — stand-in field components.
  *
- * Everything in this folder was composed without a design: the design repo
- * (bPlugins/3d-viewer-new-ui) drew seven controls, and Codestar needs more
- * than that. Each file here is a placeholder built from the design's tokens,
- * kept apart from the transcribed components in ../ so it can be swapped out
- * wholesale when the real design for it arrives. See ./README.md.
+ * The design covers seven controls and Codestar needs more than that. Each
+ * file here fills one of those gaps from the design's tokens, kept apart from
+ * the transcribed components in ../ so it can be replaced on its own. See
+ * ./README.md.
  *
  * Two kinds of file live here:
  *

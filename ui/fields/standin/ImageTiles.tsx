@@ -1,9 +1,8 @@
 /**
  * bfields — `image_select`.
  *
- * STAND-IN — ui/fields/claude/. The design repo never drew this control, so it
- * was composed from the design's tokens rather than transcribed from a frame.
- * Replace this file when the real design lands; see ./README.md.
+ * Stand-in (ui/fields/standin/): the design has no image tiles, so this
+ * control is composed from the design's tokens. See ./README.md.
  *
  * The design's MIME tile card (../Choice.tsx, `tiles`) with an image in each
  * tile instead of a format name. HTML5 Video Player uses it; 3D Viewer does

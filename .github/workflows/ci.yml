@@ -52,7 +52,7 @@ jobs:
         # which is how the inputs silently got 2px corners instead of 8px.
         # Comments are stripped first: admin.css diagrams class names in them.
         run: |
-          for sheet in ui/theme/admin.css ui/fields/claude/claude.css; do
+          for sheet in ui/theme/admin.css ui/fields/standin/standin.css; do
             if php -r 'echo preg_replace("#/\*.*?\*/#s", "", file_get_contents($argv[1]));' "$sheet" | grep -nP '^\s*\.bfields-(?!app)'; then
               echo "Unscoped selector(s) in $sheet — see the SCOPING note at the top of ui/theme/admin.css."
               exit 1
