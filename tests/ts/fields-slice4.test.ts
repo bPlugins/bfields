@@ -174,11 +174,27 @@ describe('colour panel', () => {
 	});
 
 	test('opacity writes rgba with Codestar spacing; full opacity writes #rrggbb', () => {
+		jest.useFakeTimers();
 		const { container, emitted } = mount(Color, colour(), 'rgba(0, 0, 0, 0.4)');
 		click(container.querySelector('.bfields-colorpick'));
 		type(container.querySelector('.bfields-colorpanel__alpha input'), '50');
+		act(() => jest.advanceTimersByTime(200));
 		type(container.querySelector('.bfields-colorpanel__alpha input'), '100');
+		act(() => jest.advanceTimersByTime(200));
+		jest.useRealTimers();
 		expect(emitted).toEqual(['rgba(0, 0, 0, 0.5)', '#000000']);
+	});
+
+	test('quick opacity changes write once, after the debounce', () => {
+		jest.useFakeTimers();
+		const { container, emitted } = mount(Color, colour(), 'rgba(0, 0, 0, 0.4)');
+		click(container.querySelector('.bfields-colorpick'));
+		type(container.querySelector('.bfields-colorpanel__alpha input'), '50');
+		type(container.querySelector('.bfields-colorpanel__alpha input'), '60');
+		expect(emitted).toEqual([]);
+		act(() => jest.advanceTimersByTime(200));
+		jest.useRealTimers();
+		expect(emitted).toEqual(['rgba(0, 0, 0, 0.6)']);
 	});
 
 	test('Transparent, Default and Clear write the exact strings', () => {

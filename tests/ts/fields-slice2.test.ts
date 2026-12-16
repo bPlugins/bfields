@@ -355,11 +355,11 @@ describe('media in a row', () => {
 		expect(written).toMatchObject({ url: 'https://x.test/b.jpg', thumbnail: 'https://x.test/b.jpg', id: '', width: '', title: '' });
 	});
 
-	test('upload keeps a URL string: typing and Remove', () => {
+	test('upload keeps a URL string: typing and the clear button', () => {
 		const m = mount(Media, upload, 'https://x.test/p.jpg', { row: {} });
 
 		type(m.container.querySelector('.bfields-media__input') as Element, 'https://x.test/q.jpg');
-		click(m.container.querySelector('.bfields-media__remove'));
+		click(m.container.querySelector('.bfields-clearable__clear'));
 		expect(m.emitted).toEqual(['https://x.test/q.jpg', '']);
 	});
 
